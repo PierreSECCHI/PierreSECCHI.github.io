@@ -660,20 +660,28 @@ if (
 ) {
   let targetX = 0;
   let targetY = 0;
-  let targetRotateX = 0;
-  let targetRotateY = 0;
-  let targetTextX = 0;
-  let targetTextY = 0;
-
   let currentX = 0;
   let currentY = 0;
-  let currentRotateX = 0;
-  let currentRotateY = 0;
-  let currentTextX = 0;
-  let currentTextY = 0;
 
   document.addEventListener('pointermove', event => {
     const rect = button.getBoundingClientRect();
+
+    const active =
+      event.clientX > rect.left - 100 &&
+      event.clientX < rect.right + 120 &&
+      event.clientY > rect.top - 120 &&
+      event.clientY < rect.bottom + 0;
+
+    const onText = document.elementFromPoint(
+      event.clientX,
+      event.clientY
+    )?.closest('p, h1, h2, h3, span, a');
+
+    if (!active || (onText && !onText.classList.contains('download-cv-label'))) {
+      targetX = 0;
+      targetY = 0;
+      return;
+    }
 
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -681,75 +689,23 @@ if (
     const dx = event.clientX - centerX;
     const dy = event.clientY - centerY;
 
-    const distanceX = Math.max(
-      0,
-      Math.abs(dx) - rect.width / 2
+    const distance = Math.hypot(
+      Math.max(0, rect.left - event.clientX),
+      Math.max(0, rect.top - event.clientY)
     );
 
-    const distanceY = Math.max(
-      0,
-      Math.abs(dy) - rect.height / 2
-    );
+    const strength = Math.max(0, 1 - distance / 170);
 
-    const distance = Math.hypot(distanceX, distanceY);
-    const radius = 180;
-
-    const strength = Math.max(0, 1 - distance / radius);
-
-    targetX = (dx / (rect.width / 2 + radius)) * strength * 17;
-    targetY = (dy / (rect.height / 2 + radius)) * strength * 14;
-
-    const inside =
-      event.clientX >= rect.left &&
-      event.clientX <= rect.right &&
-      event.clientY >= rect.top &&
-      event.clientY <= rect.bottom;
-
-    if (inside) {
-      button.style.setProperty(
-  '--light-x',
-  `${event.clientX - rect.left}px`
-);
-
-button.style.setProperty(
-  '--light-y',
-  `${event.clientY - rect.top}px`
-);
-      const x = (event.clientX - centerX) / (rect.width / 2);
-      const y = (event.clientY - centerY) / (rect.height / 2);
-
-      targetRotateY = x * 5;
-      targetRotateX = -y * 5;
-
-      targetTextX = x * 3;
-      targetTextY = y * 2;
-    } else {
-      targetRotateX = 0;
-      targetRotateY = 0;
-      targetTextX = 0;
-      targetTextY = 0;
-      button.style.setProperty('--light-x', '50%');
-      button.style.setProperty('--light-y', '50%');
-    }
+    targetX = (dx / (rect.width / 2 + 170)) * strength * 17;
+    targetY = (dy / (rect.height / 2 + 170)) * strength * 14;
   });
 
   function animate() {
     currentX += (targetX - currentX) * 0.10;
     currentY += (targetY - currentY) * 0.10;
 
-    currentRotateX += (targetRotateX - currentRotateX) * 0.10;
-    currentRotateY += (targetRotateY - currentRotateY) * 0.10;
-
-    currentTextX += (targetTextX - currentTextX) * 0.07;
-    currentTextY += (targetTextY - currentTextY) * 0.07;
-
     button.style.transform =
-      `translate3d(${currentX}px, ${currentY}px, 0)
-       rotateX(${currentRotateX}deg)
-       rotateY(${currentRotateY}deg)`;
-
-    label.style.transform =
-      `translate3d(${currentTextX}px, ${currentTextY}px, 0)`;
+      `translate3d(${currentX}px, ${currentY}px, 0)`;
 
     requestAnimationFrame(animate);
   }
@@ -757,10 +713,6 @@ button.style.setProperty(
   document.addEventListener('pointerleave', () => {
     targetX = 0;
     targetY = 0;
-    targetRotateX = 0;
-    targetRotateY = 0;
-    targetTextX = 0;
-    targetTextY = 0;
   });
 
   animate();
