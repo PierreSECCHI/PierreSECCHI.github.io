@@ -1,62 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV de Pierre SECCHI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
       --navy: #301c47;
-      --purple: #241333;
-      --gold: #c9a45c;
-      --light-gold: #e5cc91;
-      --white: #ffffff;
-      --text: #292333;
-      --muted: #716a7a;
-      --sidebar: #241333;
+      --gold: hsl(44, 54%, 54%);
+      --cream: #f7f3ee;
+      --light: #ffffff;
+      --muted: #7a8099;
+      --line: #e0d8cc;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: var(--target); }
+    }
+
+    .page { animation: fadeIn 0.5s ease both; }
+    .sidebar { animation: fadeSlideUp 0.6s ease 0.1s both; }
+    .header-block { animation: fadeSlideUp 0.6s ease 0.2s both; }
+    .objectif { animation: fadeSlideUp 0.6s ease 0.35s both; }
+
+    .main > .section:nth-of-type(3) {
+      animation: fadeSlideUp 0.6s ease 0.4s both;
+    }
+
+    .main > .section:nth-of-type(4) {
+      animation: fadeSlideUp 0.6s ease 0.5s both;
+    }
+
+    .main > .section:nth-of-type(5) {
+      animation: fadeSlideUp 0.6s ease 0.6s both;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #e9e5ed;
-      color: var(--text);
-      padding: 35px 15px;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
     }
 
     .page {
-      width: 210mm;
-      min-height: 297mm;
-      margin: auto;
-      background: var(--white);
+      background: var(--light);
+      max-width: 820px;
+      width: 100%;
+      box-shadow: 0 8px 40px rgba(26,37,64,0.12);
       display: grid;
-      grid-template-columns: 65mm 1fr;
-      box-shadow: 0 15px 50px rgba(0,0,0,0.18);
-      overflow: hidden;
+      grid-template-columns: 260px 1fr;
     }
 
     .sidebar {
-      background: var(--sidebar);
-      color: var(--white);
-      padding: 35px 25px;
+      background: var(--navy);
+      color: var(--light);
+      padding: 50px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sidebar-image {
+      margin-top: auto;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sidebar-image img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      display: block;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin: 0 auto 8px;
+    }
+
+    .sidebar-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .contact-item {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .skill-bar-wrap { margin-bottom: 14px; }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 5px;
+    }
+
+    .skill-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+      animation: fillBar 1.2s ease 0.8s forwards;
     }
 
     .main {
-      padding: 38px 35px;
+      padding: 50px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .header-block {
-      margin-bottom: 30px;
-      padding-bottom: 22px;
       border-bottom: 2px solid var(--gold);
+      padding-bottom: 20px;
     }
 
     .header-block h1 {
@@ -64,242 +184,183 @@
       font-size: 2.7rem;
       font-weight: 700;
       line-height: 1.1;
-      color: var(--navy);
-      text-shadow: none;
-    }
-
-    .subtitle {
-      margin-top: 10px;
-      font-size: 0.83rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .section {
-      margin-bottom: 25px;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: var(--navy);
-      margin-bottom: 13px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--gold);
-    }
-
-    .sidebar .section-title {
-      color: var(--light-gold);
-      border-bottom-color: rgba(229,204,145,0.5);
-    }
-
-    .sidebar-section {
-      margin-bottom: 27px;
-    }
-
-    .sidebar-section h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--light-gold);
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(229,204,145,0.5);
-    }
-
-    .sidebar p,
-    .sidebar li {
-      font-size: 0.78rem;
-      line-height: 1.6;
-      color: #eee8f3;
-    }
-
-    .sidebar ul {
-      list-style: none;
-    }
-
-    .sidebar li {
-      margin-bottom: 8px;
-    }
-
-    .sidebar strong {
-      color: var(--light-gold);
-      font-weight: 600;
-    }
-
-    .contact-item {
-      margin-bottom: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    .tag-list,
-    .skills-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 6px 9px;
-      border: 1px solid rgba(201,164,92,0.65);
-      border-radius: 4px;
-      font-size: 0.72rem;
-      line-height: 1.35;
-    }
-
-    .sidebar .tag {
-      color: #f5e9d0;
-      background: rgba(255,255,255,0.05);
-    }
-
-    .main .tag {
-      color: var(--navy);
-      background: #f6f1e8;
+      color: var(--gold);
+      text-shadow: 1px 2px 4px rgba(48,28,71,0.25);
     }
 
     .header-block .subtitle {
-      line-height: 1.5;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 6px;
     }
 
-    .objective {
-      font-size: 0.88rem;
-      line-height: 1.7;
-      margin-bottom: 27px;
-      color: #48404f;
+    .objectif {
+      background: linear-gradient(135deg, #301c47 60%, #4a2870);
+      color: rgba(255,255,255,0.9);
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.6;
+      border-left: 4px solid var(--gold);
+    }
+
+    .objectif span {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(201,168,76,0.7);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
     }
 
     .entry {
-      margin-bottom: 19px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 18px;
+      margin-bottom: 18px;
     }
 
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 5px;
+    .entry-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 6px;
+      flex-shrink: 0;
     }
 
-    .entry-title {
-      font-size: 0.92rem;
-      font-weight: 700;
+    .entry-content h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
       color: var(--navy);
     }
 
-    .entry-date {
-      font-size: 0.75rem;
+    .entry-content .meta {
+      font-size: 0.78rem;
       color: var(--muted);
-      white-space: nowrap;
+      margin: 3px 0 8px;
     }
 
-    .entry-subtitle {
+    .entry-content ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .entry-content ul li {
+      font-size: 0.83rem;
+      color: #4a5470;
+      padding: 2px 0 2px 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .entry-content ul li::before {
+      content: '›';
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      font-size: 1rem;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .interest-card {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: #4a5470;
+      line-height: 1.5;
+    }
+
+    .interest-card strong {
+      display: block;
       font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #62566d;
-    }
-
-    .entry ul {
-      padding-left: 17px;
-    }
-
-    .entry li {
-      font-size: 0.79rem;
-      line-height: 1.55;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
       margin-bottom: 4px;
-      color: #514a58;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    .sidebar-section li.contact-item {
+      list-style: none;
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .sidebar-section li.contact-item::before {
+      content: '›';
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      font-size: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
     }
 
     .download-cv {
       display: inline-block;
-      margin-top: 15px;
-      padding: 10px 16px;
-      background: var(--gold);
-      color: #241333;
+      padding: 9px 14px;
+      margin-top: 4px;
+      background: var(--navy);
+      color: white;
       text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: background 0.2s ease, transform 0.2s ease;
+      border-left: 3px solid var(--gold);
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: 0.2s ease;
     }
 
     .download-cv:hover {
-      background: var(--light-gold);
-      transform: translateY(-2px);
-    }
-
-    .download-cv:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 4px;
-    }
-
-   .main > section.section:nth-of-type(1) {
-      animation: fadeSlideUp 0.6s ease 0.4s both;
-    }
-
-    .main > section.section:nth-of-type(2) {
-      animation: fadeSlideUp 0.6s ease 0.5s both;
-    }
-
-    .main > section.section:nth-of-type(3) {
-      animation: fadeSlideUp 0.6s ease 0.6s both;
-    }
-    
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 800px) {
-      body {
-        padding: 0;
-      }
-
-      .page {
-        width: 100%;
-        min-height: 100vh;
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        padding: 25px;
-      }
-
-      .main {
-        padding: 28px 25px;
-      }
-
-      .header-block h1 {
-        font-size: 2.2rem;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .entry-header {
-        flex-direction: column;
-        gap: 2px;
-      }
-
-      .header-block h1 {
-        font-size: 1.9rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
+      background: #4a2870;
+      transform: translateY(-1px);
     }
 
     @media print {
@@ -308,197 +369,292 @@
         margin: 0;
       }
 
-      body {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
         padding: 0;
         background: white;
       }
 
-        .page {
-        width: 210mm;
-        min-height: 297mm;
-        height: auto;
-        grid-template-columns: 65mm 1fr;
-        box-shadow: none;
-        overflow: visible;
+      body {
+        display: block;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        grid-template-columns: 65mm 1fr;
+      }
+
       .sidebar {
-        padding: 30px 22px;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+        padding: 11mm 7mm;
+        gap: 6mm;
+        background: #301c47 !important;
+        color: white !important;
       }
 
       .main {
-        padding: 32px 28px;
+        padding: 11mm 10mm;
+        gap: 4mm;
       }
 
-      .download-cv {
+      .header-block {
+        padding-bottom: 4mm;
+      }
+
+      .header-block h1 {
+        font-size: 2.1rem;
+      }
+
+      .header-block .subtitle {
+        font-size: 0.68rem;
+        margin-top: 4px;
+      }
+
+      .objectif {
+        padding: 8px 11px;
+        font-size: 0.68rem;
+        line-height: 1.35;
+      }
+
+      .objectif span {
+        font-size: 0.58rem;
+        margin-bottom: 4px;
+      }
+
+      .section h2 {
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+      }
+
+      .entry {
+        margin-bottom: 7px;
+        gap: 0 11px;
+      }
+
+      .entry-dot {
+        width: 8px;
+        height: 8px;
+        margin-top: 5px;
+      }
+
+      .entry-content h3 {
+        font-size: 0.79rem;
+      }
+
+      .entry-content .meta {
+        font-size: 0.65rem;
+        margin: 2px 0 4px;
+      }
+
+      .entry-content ul li {
+        font-size: 0.67rem;
+        line-height: 1.28;
+        padding: 1px 0 1px 11px;
+      }
+
+      .interests-grid {
+        gap: 6px;
+      }
+
+      .interest-card {
+        padding: 7px 9px;
+        font-size: 0.65rem;
+        line-height: 1.28;
+      }
+
+      .interest-card strong {
+        font-size: 0.64rem;
+        margin-bottom: 2px;
+      }
+
+      .skills-tags {
+        gap: 5px;
+      }
+
+      .tag {
+        font-size: 0.65rem;
+        padding: 3px 7px;
+      }
+
+      .avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.4rem;
+      }
+
+      .sidebar-section h3 {
+        font-size: 0.56rem;
+        margin-bottom: 6px;
+      }
+
+      .contact-item,
+      .lang-item {
+        font-size: 0.65rem;
+        margin-bottom: 5px;
+        line-height: 1.35;
+      }
+
+      .contact-item span {
+        font-size: 0.55rem;
+      }
+
+      .lang-item {
+        margin-bottom: 6px;
+      }
+
+      .sidebar-image {
         display: none;
       }
 
-      .section {
-        break-inside: avoid;
-      }
-
-      .sidebar-section {
-        break-inside: avoid;
-      }
-
-      * {
-        animation: none !important;
-        transition: none !important;
+      .download-cv {
+        display: none !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="page">
+<div class="page">
 
-    <aside class="sidebar">
+  <aside class="sidebar">
+    <div>
+      <div class="avatar">PS</div>
+    </div>
 
-      <div class="sidebar-section">
-        <h2>Contact</h2>
-        <ul>
-          <li class="contact-item">Bailleul, Nord (59)</li>
-          <li class="contact-item">
-            <a href="mailto:secchi.pierre@lpogustaveeiffel59.net" style="color: inherit; text-decoration: none;">
-              secchi.pierre@lpogustaveeiffel59.net
-            </a>
-          </li>
-        </ul>
+    <div class="sidebar-section">
+      <h3>Contact</h3>
+      <div class="contact-item"><span>Localisation</span>Bailleul, Nord (59)</div>
+      <div class="contact-item"><span>Email</span><a href="mailto:secchi.pierre@lpogustaveeiffel59.net" style="color:inherit;text-decoration:none;">secchi.pierre@lpogustaveeiffel59.net</a></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Langues</h3>
+      <div class="lang-item">Français <span style="color:var(--gold);font-size:0.75rem;">langue maternelle</span></div>
+      <div class="lang-item">Anglais <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2</span></div>
+      <div class="lang-item">Espagnol <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2+</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Distinctions</h3>
+      <li class="contact-item"><strong>Brevet d’Initiation Aéronautique (BIA)</strong></li>
+      <li class="contact-item"><strong>Kangourou des mathématiques</strong> : 885e sur 9 404 participants au classement national.</li>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Compétences</h3>
+      <div class="skills-tags">
+        <span class="tag">CAO 3D et conception d’assemblages : SOLIDWORKS</span>
+        <span class="tag">Électronique et robotique : Arduino</span>
+        <span class="tag">Rigueur du raisonnement mathématique</span>
       </div>
+    </div>
+  </aside>
 
-      <div class="sidebar-section">
-        <h2>Langues</h2>
-        <ul>
-          <li><strong>Français :</strong> langue maternelle</li>
-          <li><strong>Anglais :</strong> A2</li>
-          <li><strong>Espagnol :</strong> A2+</li>
-        </ul>
-      </div>
+  <main class="main">
 
-      <div class="sidebar-section">
-        <h2>Distinctions</h2>
-        <ul>
-          <li><strong>Brevet d’Initiation Aéronautique (BIA)</strong></li>
-          <li><strong>Kangourou des mathématiques</strong> : 885e sur 9 404 participants au classement national.</li>
-        </ul>
-      </div>
-
-      <div class="sidebar-section">
-        <h2>Compétences</h2>
-        <div class="tag-list">
-          <span class="tag">CAO 3D et conception d’assemblages : SOLIDWORKS</span>
-          <span class="tag">Électronique et robotique : Arduino</span>
-          <span class="tag">Rigueur du raisonnement mathématique</span>
+    <div class="header-block">
+      <div class="header-top">
+        <div>
+          <h1>PIERRE<br>SECCHI</h1>
+          <p class="subtitle">Élève de Première générale · Parcours scientifique</p>
         </div>
+        <a href="./CV-Pierre-SECCHI.pdf" download class="download-cv">
+          Télécharger mon CV en PDF
+        </a>
       </div>
+    </div>
 
-    </aside>
+    <div class="objectif">
+      <span>Objectif</span>
+      Je souhaite approfondir mes connaissances scientifiques et techniques afin de comprendre les systèmes complexes et de participer à la conception de solutions innovantes en ingénierie.
+    </div>
 
-    <main class="main">
+    <div class="section">
+      <h2>Formation</h2>
 
-      <div class="header-block">
-        <h1>PIERRE<br>SECCHI</h1>
-        <p class="subtitle">Élève de Première générale · Parcours scientifique</p>
-      </div>
-
-        <h2 class="section-title">Objectif</h2>
-      <div class="objective">
-        Je souhaite approfondir mes connaissances scientifiques et techniques afin de comprendre les systèmes complexes et de participer à la conception de solutions innovantes en ingénierie.
-      </div>
-
-      <section class="section">
-        <h2 class="section-title">Formation</h2>
-
-        <div class="entry">
-          <div class="entry-header">
-            <span class="entry-title">Première générale</span>
-            <span class="entry-date">2026–2027</span>
-          </div>
-          <p class="entry-subtitle">Lycée Gustave Eiffel, Armentières</p>
+      <div class="entry">
+        <div class="entry-dot"></div>
+        <div class="entry-content">
+          <h3>Première générale</h3>
+          <p class="meta">2026–2027 · Lycée Gustave Eiffel, Armentières</p>
           <ul>
             <li>Spécialités : Mathématiques, Physique-Chimie et Sciences de l’ingénieur (SI).</li>
             <li>Parcours scolaire : une année d’avance.</li>
           </ul>
         </div>
+      </div>
 
-        <div class="entry">
-          <div class="entry-header">
-            <span class="entry-title">Diplôme national du brevet, Mention Très Bien</span>
-            <span class="entry-date">2024–2025</span>
-          </div>
-          <p class="entry-subtitle">Collège Maxime Deyts, Bailleul</p>
+      <div class="entry">
+        <div class="entry-dot"></div>
+        <div class="entry-content">
+          <h3>Diplôme national du brevet, mention Très Bien</h3>
+          <p class="meta">2024–2025 · Collège Maxime Deyts, Bailleul</p>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section class="section">
-        <h2 class="section-title">Expérience</h2>
+    <div class="section">
+      <h2>Expérience</h2>
 
-        <div class="entry">
-          <div class="entry-header">
-            <span class="entry-title">Stage d’observation : Damen Dunkerque</span>
-            <span class="entry-date">2026</span>
-          </div>
+      <div class="entry">
+        <div class="entry-dot"></div>
+        <div class="entry-content">
+          <h3>Stage d’observation : Damen Dunkerque</h3>
+          <p class="meta">2026</p>
           <ul>
-            <li>Observation de l’organisation d’un chantier naval et de ses différents pôles d’activité.</li>
+            <li>Découverte de l’organisation d’un chantier naval et de la coordination entre ses différents services.</li>
             <li>Échanges avec des professionnels de différents services sur leurs métiers, leurs responsabilités et les contraintes de leur activité.</li>
             <li>Visite technique d’un porte-conteneurs : découverte de la passerelle, du pont et de la salle des machines.</li>
           </ul>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section class="section">
-        <h2 class="section-title">Centres d’intérêt</h2>
+    <div class="section">
+      <h2>Centres d’intérêt</h2>
+      <div class="interests-grid">
 
-        <div class="entry">
-          <p class="entry-title">Électronique & robotique</p>
-          <ul>
-            <li>Réalisation de montages électroniques et expérimentation de composants et de systèmes automatisés à l’aide d’un kit Arduino.</li>
-          </ul>
+        <div class="interest-card">
+          <strong>Électronique & robotique</strong>
+          Réalisation de montages électroniques et expérimentation de composants et de systèmes automatisés à l’aide d’un kit Arduino.
         </div>
 
-        <div class="entry">
-          <p class="entry-title">Basket-ball</p>
-          <ul>
-            <li>Membre du BCB : pratique régulière en club, participation aux championnats et tournois.</li>
-          </ul>
+        <div class="interest-card">
+          <strong>Basket-ball</strong>
+          Membre du BCB : pratique régulière en club, participation aux championnats et tournois.
         </div>
 
-        <div class="entry">
-          <p class="entry-title">Judo</p>
-          <ul>
-            <li>5 ans de pratique, plusieurs saisons de compétition.</li>
-          </ul>
+        <div class="interest-card">
+          <strong>Judo</strong>
+          5 ans de pratique, plusieurs saisons de compétition.
         </div>
 
-        <div class="entry">
-          <p class="entry-title">Musique</p>
-          <ul>
-            <li>Pratique de la trompette et du saxophone alto, avec participation à l’harmonie municipale de Bailleul.</li>
-          </ul>
+        <div class="interest-card">
+          <strong>Musique</strong>
+          Pratique de la trompette et du saxophone alto, avec participation à l’harmonie municipale de Bailleul.
         </div>
 
-        <div class="entry">
-          <p class="entry-title">Lecture</p>
-          <ul>
-            <li>Mangas, romans et ouvrages de vulgarisation scientifique.</li>
-          </ul>
+        <div class="interest-card">
+          <strong>Lecture</strong>
+          Mangas, romans et ouvrages de vulgarisation scientifique.
         </div>
 
-        <div class="entry">
-          <p class="entry-title">Aéronautique & espace</p>
-          <ul>
-            <li>Intérêt pour l’aviation, les technologies spatiales et l’exploration robotique.</li>
-          </ul>
+        <div class="interest-card">
+          <strong>Aéronautique & espace</strong>
+          Intérêt pour l’aviation, les technologies spatiales et l’exploration robotique.
         </div>
-      </section>
 
-      <a class="download-cv" href="./CV-Pierre-SECCHI.pdf" download>
-        Télécharger mon CV en PDF
-      </a>
+      </div>
+    </div>
 
-    </main>
-  </div>
+  </main>
+</div>
 </body>
 </html>
