@@ -477,6 +477,25 @@
         display: none !important;
       }
     }
+
+     .pdf-button {
+       display: inline-block;
+       transform: translate(0, 0) rotate(0deg);
+       transition: transform 0.25s ease;
+       will-change: transform;
+     }
+
+    .pdf-button .pdf-button-text {
+      display: inline-block;
+      transition: transform 0.2s ease;
+     }
+
+@media (prefers-reduced-motion: reduce) {
+   .pdf-button,
+   .pdf-button .pdf-button-text {
+    transition: none;
+  }
+}
   </style>
 </head>
 <body>
@@ -513,7 +532,7 @@
           <h1>PIERRE<br>SECCHI</h1>
           <p class="subtitle">Élève de Première générale · Parcours scientifique</p>
         </div>
-        <a href="./CV-Pierre-SECCHI.pdf" download class="download-cv">Télécharger mon CV en PDF</a>
+        <a href="./CV-Pierre-SECCHI.pdf" class="pdf-button" download class="download-cv">Télécharger mon CV en PDF</a>
       </div>
     </div>
 
@@ -579,5 +598,41 @@
     </div>
   </main>
 </div>
+
+  <script>
+document.querySelectorAll('.pdf-button').forEach(button => {
+  const text = document.createElement('span');
+  text.className = 'pdf-button-text';
+
+  while (button.firstChild) {
+    text.appendChild(button.firstChild);
+  }
+
+  button.appendChild(text);
+
+  if (
+    !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  button.addEventListener('pointermove', event => {
+    const rect = button.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    button.style.transform =
+      `translate(${x * 9}px, ${y * 9}px) rotate(${x * 7}deg)`;
+
+    text.style.transform =
+      `translate(${x * 3}px, ${y * 3}px)`;
+  });
+
+  button.addEventListener('pointerleave', () => {
+    button.style.transform = 'translate(0, 0) rotate(0deg)';
+    text.style.transform = 'translate(0, 0)';
+  });
+});
+</script>
 </body>
 </html>
