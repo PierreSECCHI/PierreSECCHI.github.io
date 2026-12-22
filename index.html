@@ -276,6 +276,52 @@
       font-size: 1rem;
     }
 
+    .distinction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.distinction-card {
+  padding: 12px;
+  border: 1px solid rgba(201,168,76,0.28);
+  border-left: 2px solid var(--gold);
+  border-radius: 5px;
+  background: rgba(255,255,255,0.045);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.distinction-category {
+  color: var(--gold);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.distinction-card h4 {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.distinction-highlight {
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.distinction-detail {
+  color: rgba(255,255,255,0.62);
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
     .header-top {
       display: flex;
       justify-content: space-between;
@@ -535,6 +581,31 @@
         margin-bottom: 6px;
       }
 
+            .distinction-list {
+        gap: 7px;
+      }
+
+      .distinction-card {
+        padding: 8px;
+        gap: 3px;
+      }
+
+      .distinction-card h4 {
+        font-size: 0.65rem;
+      }
+
+      .distinction-highlight {
+        font-size: 1.35rem;
+      }
+
+      .distinction-detail {
+        font-size: 0.58rem;
+      }
+
+      .distinction-category {
+        font-size: 0.5rem;
+      }
+
       .download-cv {
         display: none !important;
       }
@@ -560,12 +631,28 @@
       <div class="lang-item">Espagnol (LV2) <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2+</span></div>
     </div>
 
-    <div class="sidebar-section">
+        <div class="sidebar-section">
       <h3>Distinctions</h3>
-      <ul>
-        <li class="contact-item">Brevet d’Initiation Aéronautique (BIA)</li>
-        <li class="contact-item">Kangourou des mathématiques 2026 : 885e au classement national sur 9 404 candidats classés.</li>
-      </ul>
+
+      <div class="distinction-list">
+
+        <div class="distinction-card">
+          <span class="distinction-category">Aéronautique</span>
+          <h4>Brevet d’Initiation Aéronautique</h4>
+          <strong class="distinction-highlight">BIA</strong>
+          <span class="distinction-detail">Brevet obtenu</span>
+        </div>
+
+        <div class="distinction-card">
+          <span class="distinction-category">Mathématiques</span>
+          <h4>Concours Kangourou · 2026</h4>
+          <strong class="distinction-highlight">885e</strong>
+          <span class="distinction-detail">
+            sur 9 404 participants classés au niveau national
+          </span>
+        </div>
+
+      </div>
     </div>
   </aside>
 
@@ -675,6 +762,11 @@ if (
   document.addEventListener('pointermove', event => {
     const rect = button.getBoundingClientRect();
 
+    const lightX = ((event.clientX - rect.left) / rect.width) * 100;
+    const lightY = ((event.clientY - rect.top) / rect.height) * 100;
+
+    button.style.setProperty('--light-x', `${lightX}%`);
+    button.style.setProperty('--light-y', `${lightY}%`);
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
