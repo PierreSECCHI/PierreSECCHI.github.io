@@ -284,28 +284,34 @@
     }
 
     .download-cv {
-      display: inline-block;
-      padding: 9px 14px;
-      margin-top: 4px;
-      background: var(--navy);
-      color: white;
-      text-decoration: none;
-      border-left: 3px solid var(--gold);
-      font-size: 0.7rem;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: 0.2s ease;
-    }
+  display: inline-block;
+  padding: 9px 14px;
+  margin-top: 4px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  border-left: 3px solid var(--gold);
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
 
-    .download-cv:hover {
-      background: #4a2870;
-      transform: translateY(-1px);
-    }
+.download-cv:hover {
+  background: #4a2870;
+}
 
-    .download-cv:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 4px;
-    }
+.download-cv:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.download-cv-label {
+  display: inline-block;
+  will-change: transform;
+}
 
     @media screen and (max-width: 650px) {
       body { padding: 0; }
@@ -478,24 +484,6 @@
       }
     }
 
-     .pdf-button {
-       display: inline-block;
-       transform: translate(0, 0) rotate(0deg);
-       transition: transform 0.25s ease;
-       will-change: transform;
-     }
-
-    .pdf-button .pdf-button-text {
-      display: inline-block;
-      transition: transform 0.2s ease;
-     }
-
-@media (prefers-reduced-motion: reduce) {
-   .pdf-button,
-   .pdf-button .pdf-button-text {
-    transition: none;
-  }
-}
   </style>
 </head>
 <body>
@@ -532,7 +520,9 @@
           <h1>PIERRE<br>SECCHI</h1>
           <p class="subtitle">Élève de Première générale · Parcours scientifique</p>
         </div>
-        <a href="./CV-Pierre-SECCHI.pdf" class="pdf-button" download class="download-cv">Télécharger mon CV en PDF</a>
+       <a href="./CV-Pierre-SECCHI.pdf" class="download-cv" download>
+         <span class="download-cv-label">Télécharger mon CV en PDF</span>
+       </a>
       </div>
     </div>
 
@@ -600,39 +590,109 @@
 </div>
 
   <script>
-document.querySelectorAll('.pdf-button').forEach(button => {
-  const text = document.createElement('span');
-  text.className = 'pdf-button-text';
+const button = document.querySelector('.download-cv');
+const label = button.querySelector('.download-cv-label');
 
-  while (button.firstChild) {
-    text.appendChild(button.firstChild);
-  }
+if (
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+  let targetX = 0;
+  let targetY = 0;
+  let targetRotateX = 0;
+  let targetRotateY = 0;
+  let targetTextX = 0;
+  let targetTextY = 0;
 
-  button.appendChild(text);
+  let currentX = 0;
+  let currentY = 0;
+  let currentRotateX = 0;
+  let currentRotateY = 0;
+  let currentTextX = 0;
+  let currentTextY = 0;
 
-  if (
-    !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) return;
-
-  button.addEventListener('pointermove', event => {
+  document.addEventListener('pointermove', event => {
     const rect = button.getBoundingClientRect();
 
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const dx = event.clientX - centerX;
+    const dy = event.clientY - centerY;
+
+    const distanceX = Math.max(
+      0,
+      Math.abs(dx) - rect.width / 2
+    );
+
+    const distanceY = Math.max(
+      0,
+      Math.abs(dy) - rect.height / 2
+    );
+
+    const distance = Math.hypot(distanceX, distanceY);
+    const radius = 120;
+
+    const strength = Math.max(0, 1 - distance / radius);
+
+    targetX = (dx / (rect.width / 2 + radius)) * strength * 11;
+    targetY = (dy / (rect.height / 2 + radius)) * strength * 9;
+
+    const inside =
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom;
+
+    if (inside) {
+      const x = (event.clientX - centerX) / (rect.width / 2);
+      const y = (event.clientY - centerY) / (rect.height / 2);
+
+      targetRotateY = x * 5;
+      targetRotateX = -y * 5;
+
+      targetTextX = x * 3;
+      targetTextY = y * 2;
+    } else {
+      targetRotateX = 0;
+      targetRotateY = 0;
+      targetTextX = 0;
+      targetTextY = 0;
+    }
+  });
+
+  function animate() {
+    currentX += (targetX - currentX) * 0.10;
+    currentY += (targetY - currentY) * 0.10;
+
+    currentRotateX += (targetRotateX - currentRotateX) * 0.10;
+    currentRotateY += (targetRotateY - currentRotateY) * 0.10;
+
+    currentTextX += (targetTextX - currentTextX) * 0.07;
+    currentTextY += (targetTextY - currentTextY) * 0.07;
 
     button.style.transform =
-      `translate(${x * 9}px, ${y * 9}px) rotate(${x * 7}deg)`;
+      `translate3d(${currentX}px, ${currentY}px, 0)
+       rotateX(${currentRotateX}deg)
+       rotateY(${currentRotateY}deg)`;
 
-    text.style.transform =
-      `translate(${x * 3}px, ${y * 3}px)`;
+    label.style.transform =
+      `translate3d(${currentTextX}px, ${currentTextY}px, 0)`;
+
+    requestAnimationFrame(animate);
+  }
+
+  document.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    targetRotateX = 0;
+    targetRotateY = 0;
+    targetTextX = 0;
+    targetTextY = 0;
   });
 
-  button.addEventListener('pointerleave', () => {
-    button.style.transform = 'translate(0, 0) rotate(0deg)';
-    text.style.transform = 'translate(0, 0)';
-  });
-});
+  animate();
+}
 </script>
 </body>
 </html>
