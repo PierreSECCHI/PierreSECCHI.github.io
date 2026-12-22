@@ -317,26 +317,31 @@
     0 0 8px rgba(201, 170, 91, 0.22),
     0 0 18px rgba(201, 170, 91, 0.10);
 }
-    .download-cv::before {
+    
+    .download-cv {
+  position: relative;
+  isolation: isolate;
+}
+
+.download-cv::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: -120%;
-  width: 70%;
-  height: 100%;
-  background: linear-gradient(
-    110deg,
-    transparent,
-    rgba(255, 255, 255, 0.13),
-    transparent
+  inset: 2px;
+  border-radius: 30px;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    circle 75px at var(--light-x, 50%) var(--light-y, 50%),
+    rgba(218, 183, 91, 0.30),
+    rgba(218, 183, 91, 0.12) 45%,
+    transparent 100%
   );
-  transform: skewX(-20deg);
-  transition: left 0.65s ease;
+  transition: opacity 0.35s ease;
   pointer-events: none;
 }
 
 .download-cv:hover::before {
-  left: 150%;
+  opacity: 1;
 }
     
 .download-cv:focus-visible {
@@ -349,6 +354,11 @@
   align-items: center;
   gap: 9px;
   will-change: transform;
+}
+    .download-cv-label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
 }
 
 .download-cv-label svg {
@@ -698,6 +708,15 @@ if (
       event.clientY <= rect.bottom;
 
     if (inside) {
+      button.style.setProperty(
+  '--light-x',
+  `${event.clientX - rect.left}px`
+);
+
+button.style.setProperty(
+  '--light-y',
+  `${event.clientY - rect.top}px`
+);
       const x = (event.clientX - centerX) / (rect.width / 2);
       const y = (event.clientY - centerY) / (rect.height / 2);
 
@@ -711,6 +730,8 @@ if (
       targetRotateY = 0;
       targetTextX = 0;
       targetTextY = 0;
+      button.style.setProperty('--light-x', '50%');
+      button.style.setProperty('--light-y', '50%');
     }
   });
 
