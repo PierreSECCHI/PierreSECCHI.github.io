@@ -19,35 +19,20 @@
 
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes fadeIn {
       from { opacity: 0; }
-      to { opacity: 1; }
+      to   { opacity: 1; }
     }
-
-    @keyframes fillBar {
-      from { width: 0%; }
-      to { width: var(--target); }
-    }
-
-    .page { animation: fadeIn 0.5s ease both; }
-    .sidebar { animation: fadeSlideUp 0.6s ease 0.1s both; }
-    .header-block { animation: fadeSlideUp 0.6s ease 0.2s both; }
-    .objectif { animation: fadeSlideUp 0.6s ease 0.35s both; }
-
-    .main > .section:nth-of-type(3) {
-      animation: fadeSlideUp 0.6s ease 0.4s both;
-    }
-
-    .main > .section:nth-of-type(4) {
-      animation: fadeSlideUp 0.6s ease 0.5s both;
-    }
-
-    .main > .section:nth-of-type(5) {
-      animation: fadeSlideUp 0.6s ease 0.6s both;
-    }
+    .page          { animation: fadeIn 0.5s ease both; }
+    .sidebar       { animation: fadeSlideUp 0.6s ease 0.1s both; }
+    .header-block  { animation: fadeSlideUp 0.6s ease 0.2s both; }
+    .objectif      { animation: fadeSlideUp 0.6s ease 0.35s both; }
+    .main > .section:nth-of-type(3) { animation: fadeSlideUp 0.6s ease 0.4s both; }
+    .main > .section:nth-of-type(4) { animation: fadeSlideUp 0.6s ease 0.5s both; }
+    .main > .section:nth-of-type(5) { animation: fadeSlideUp 0.6s ease 0.6s both; }
+    .main > .section:nth-of-type(6) { animation: fadeSlideUp 0.6s ease 0.7s both; }
 
     body {
       font-family: 'DM Sans', sans-serif;
@@ -75,20 +60,6 @@
       display: flex;
       flex-direction: column;
       gap: 32px;
-    }
-
-    .sidebar-image {
-      margin-top: auto;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .sidebar-image img {
-      width: 100%;
-      max-width: 200px;
-      height: auto;
-      display: block;
     }
 
     .avatar {
@@ -142,31 +113,6 @@
       align-items: center;
     }
 
-    .skill-bar-wrap { margin-bottom: 14px; }
-
-    .skill-bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.85);
-      margin-bottom: 5px;
-    }
-
-    .skill-bar {
-      height: 4px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .skill-bar-fill {
-      height: 100%;
-      background: var(--gold);
-      border-radius: 2px;
-      width: 0%;
-      animation: fillBar 1.2s ease 0.8s forwards;
-    }
-
     .main {
       padding: 50px 44px;
       display: flex;
@@ -184,8 +130,8 @@
       font-size: 2.7rem;
       font-weight: 700;
       line-height: 1.1;
-      color: var(--gold);
-      text-shadow: 1px 2px 4px rgba(48,28,71,0.25);
+      color: var(--navy);
+      text-shadow: none;
     }
 
     .header-block .subtitle {
@@ -263,10 +209,7 @@
       margin: 3px 0 8px;
     }
 
-    .entry-content ul {
-      list-style: none;
-      padding: 0;
-    }
+    .entry-content ul { list-style: none; padding: 0; }
 
     .entry-content ul li {
       font-size: 0.83rem;
@@ -308,11 +251,7 @@
       margin-bottom: 4px;
     }
 
-    .skills-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .tag {
       background: var(--cream);
@@ -361,6 +300,31 @@
     .download-cv:hover {
       background: #4a2870;
       transform: translateY(-1px);
+    }
+
+    .download-cv:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media screen and (max-width: 650px) {
+      body { padding: 0; }
+      .page { grid-template-columns: 1fr; }
+      .sidebar, .main { padding: 30px 24px; }
+      .header-top { flex-direction: column; }
+      .header-block h1 { font-size: 2.2rem; }
+      .interests-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     @media print {
@@ -509,24 +473,16 @@
         margin-bottom: 6px;
       }
 
-      .sidebar-image {
-        display: none;
-      }
-
       .download-cv {
         display: none !important;
       }
     }
   </style>
 </head>
-
 <body>
 <div class="page">
-
   <aside class="sidebar">
-    <div>
-      <div class="avatar">PS</div>
-    </div>
+    <div><div class="avatar">PS</div></div>
 
     <div class="sidebar-section">
       <h3>Contact</h3>
@@ -536,81 +492,75 @@
 
     <div class="sidebar-section">
       <h3>Langues</h3>
-      <div class="lang-item">Français <span style="color:var(--gold);font-size:0.75rem;">langue maternelle</span></div>
-      <div class="lang-item">Anglais <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2</span></div>
-      <div class="lang-item">Espagnol <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2+</span></div>
+      <div class="lang-item">Français <span style="color:var(--gold);font-size:0.75rem;">Maternelle</span></div>
+      <div class="lang-item">Anglais (LV1) <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2</span></div>
+      <div class="lang-item">Espagnol (LV2) <span style="color:rgba(255,255,255,0.6);font-size:0.75rem;">A2+</span></div>
     </div>
 
     <div class="sidebar-section">
       <h3>Distinctions</h3>
-      <li class="contact-item"><strong>Brevet d’Initiation Aéronautique (BIA)</strong></li>
-      <li class="contact-item"><strong>Kangourou des mathématiques</strong> : 885e sur 9 404 participants au classement national.</li>
-    </div>
-
-    <div class="sidebar-section">
-      <h3>Compétences</h3>
-      <div class="skills-tags">
-        <span class="tag">CAO 3D et conception d’assemblages : SOLIDWORKS</span>
-        <span class="tag">Électronique et robotique : Arduino</span>
-        <span class="tag">Rigueur du raisonnement mathématique</span>
-      </div>
+      <ul>
+        <li class="contact-item">Brevet d’Initiation Aéronautique (BIA)</li>
+        <li class="contact-item">Kangourou des mathématiques : 885e sur 9 404 participants au classement national.</li>
+      </ul>
     </div>
   </aside>
 
   <main class="main">
-
     <div class="header-block">
       <div class="header-top">
         <div>
           <h1>PIERRE<br>SECCHI</h1>
           <p class="subtitle">Élève de Première générale · Parcours scientifique</p>
         </div>
-        <a href="./CV-Pierre-SECCHI.pdf" download class="download-cv">
-          Télécharger mon CV en PDF
-        </a>
+        <a href="./CV-Pierre-SECCHI.pdf" download class="download-cv">Télécharger mon CV en PDF</a>
       </div>
     </div>
 
     <div class="objectif">
       <span>Objectif</span>
-      Je souhaite approfondir mes connaissances scientifiques et techniques afin de comprendre les systèmes complexes et de participer à la conception de solutions innovantes en ingénierie.
+      Élève de Première générale, je m'intéresse particulièrement aux mathématiques, aux sciences de l'ingénieur et aux technologies aérospatiales. Attiré par la conception de systèmes techniques et la robotique, je souhaite développer mes compétences scientifiques et techniques en vue d'études d'ingénieur exigeantes, avec l'École polytechnique comme objectif.
     </div>
 
     <div class="section">
       <h2>Formation</h2>
-
       <div class="entry">
-        <div class="entry-dot"></div>
-        <div class="entry-content">
+        <div class="entry-dot"></div><div class="entry-content">
           <h3>Première générale</h3>
           <p class="meta">2026–2027 · Lycée Gustave Eiffel, Armentières</p>
           <ul>
-            <li>Spécialités : Mathématiques, Physique-Chimie et Sciences de l’ingénieur (SI).</li>
+            <li>Spécialités : Mathématiques · Physique-Chimie · Sciences de l’ingénieur</li>
             <li>Parcours scolaire : une année d’avance.</li>
           </ul>
         </div>
       </div>
-
       <div class="entry">
-        <div class="entry-dot"></div>
-        <div class="entry-content">
-          <h3>Diplôme national du brevet, mention Très Bien</h3>
+        <div class="entry-dot"></div><div class="entry-content">
+          <h3>Diplôme national du brevet — Mention Très Bien</h3>
           <p class="meta">2024–2025 · Collège Maxime Deyts, Bailleul</p>
         </div>
       </div>
     </div>
 
     <div class="section">
-      <h2>Expérience</h2>
+      <h2>Compétences</h2>
+      <div class="skills-tags">
+        <span class="tag">Modélisation 3D & assemblages — SOLIDWORKS</span>
+        <span class="tag">Notions d’électronique</span>
+        <span class="tag">Développement web — HTML & CSS</span>
+        <span class="tag">Montage et expérimentation — Arduino</span>
+      </div>
+    </div>
 
+    <div class="section">
+      <h2>Expériences</h2>
       <div class="entry">
-        <div class="entry-dot"></div>
-        <div class="entry-content">
-          <h3>Stage d’observation : Damen Dunkerque</h3>
-          <p class="meta">2026</p>
+        <div class="entry-dot"></div><div class="entry-content">
+          <h3>Stage d’observation — Damen Dunkerque</h3>
+          <p class="meta">2026 · Chantier naval</p>
           <ul>
-            <li>Découverte de l’organisation d’un chantier naval et de la coordination entre ses différents services.</li>
-            <li>Échanges avec des professionnels de différents services sur leurs métiers, leurs responsabilités et les contraintes de leur activité.</li>
+            <li>Découverte de l’organisation d’un chantier naval et de ses différents services, notamment techniques et logistiques.</li>
+            <li>Découverte de la coordination des activités du chantier et des exigences de qualité et de sécurité.</li>
             <li>Visite technique d’un porte-conteneurs : découverte de la passerelle, du pont et de la salle des machines.</li>
           </ul>
         </div>
@@ -620,40 +570,14 @@
     <div class="section">
       <h2>Centres d’intérêt</h2>
       <div class="interests-grid">
-
-        <div class="interest-card">
-          <strong>Électronique & robotique</strong>
-          Réalisation de montages électroniques et expérimentation de composants et de systèmes automatisés à l’aide d’un kit Arduino.
-        </div>
-
-        <div class="interest-card">
-          <strong>Basket-ball</strong>
-          Membre du BCB : pratique régulière en club, participation aux championnats et tournois.
-        </div>
-
-        <div class="interest-card">
-          <strong>Judo</strong>
-          5 ans de pratique, plusieurs saisons de compétition.
-        </div>
-
-        <div class="interest-card">
-          <strong>Musique</strong>
-          Pratique de la trompette et du saxophone alto, avec participation à l’harmonie municipale de Bailleul.
-        </div>
-
-        <div class="interest-card">
-          <strong>Lecture</strong>
-          Mangas, romans et ouvrages de vulgarisation scientifique.
-        </div>
-
-        <div class="interest-card">
-          <strong>Aéronautique & espace</strong>
-          Intérêt pour l’aviation, les technologies spatiales et l’exploration robotique.
-        </div>
-
+        <div class="interest-card"><strong>Basket-ball</strong>Membre du BCB : pratique régulière en club, participation aux championnats et tournois.</div>
+        <div class="interest-card"><strong>Électronique & robotique</strong>Réalisation de montages et expérimentation de systèmes électroniques et automatisés à l’aide d’un kit Arduino et de différents composants.</div>
+        <div class="interest-card"><strong>Judo — Ancien pratiquant</strong>5 ans de pratique, plusieurs saisons de compétition.</div>
+        <div class="interest-card"><strong>Musique</strong>1 an de trompette et 4 ans de saxophone alto. Participation à l’harmonie municipale de Bailleul.</div>
+        <div class="interest-card"><strong>Lecture</strong>Mangas, romans et ouvrages de vulgarisation scientifique.</div>
+        <div class="interest-card"><strong>Aéronautique & espace</strong>Intérêt pour l’aviation, les technologies spatiales et l’exploration robotique.</div>
       </div>
     </div>
-
   </main>
 </div>
 </body>
