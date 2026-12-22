@@ -631,12 +631,12 @@ if (
     );
 
     const distance = Math.hypot(distanceX, distanceY);
-    const radius = 120;
+    const radius = 180;
 
     const strength = Math.max(0, 1 - distance / radius);
 
-    targetX = (dx / (rect.width / 2 + radius)) * strength * 11;
-    targetY = (dy / (rect.height / 2 + radius)) * strength * 9;
+    targetX = (dx / (rect.width / 2 + radius)) * strength * 17;
+    targetY = (dy / (rect.height / 2 + radius)) * strength * 14;
 
     const inside =
       event.clientX >= rect.left &&
