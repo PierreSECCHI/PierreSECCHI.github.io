@@ -511,6 +511,28 @@
   stroke-linejoin: round;
 }
 
+    /* Bouton PDF sur écran tactile */
+@media (hover: none) and (pointer: coarse) {
+  .download-cv,
+  .download-cv:hover,
+  .download-cv:active {
+    transform: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    background: #20152e;
+    border-color: var(--gold);
+  }
+
+  .download-cv::before,
+  .download-cv:hover::before {
+    opacity: 0 !important;
+  }
+
+  .download-cv-label {
+    transform: none !important;
+  }
+}
+
 
     @media screen and (max-width: 650px) {
       body { padding: 0; }
