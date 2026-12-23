@@ -534,6 +534,11 @@
     }
 
     @media print {
+
+      .entry::before,
+      .entry::after {
+        display: none !important;
+      }
       @page {
         size: A4;
         margin: 0;
