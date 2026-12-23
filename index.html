@@ -334,8 +334,7 @@
 
  .skill-card:last-child {
   grid-column: 1 / -1;
-  width: calc(50% - 4.5px);
-  justify-self: center;
+  width: 100%;
 }
 
 .skill-number {
@@ -666,9 +665,11 @@
 
       .entry-content ul li::before {
   top: 0;
-  line-height: 1.28;
+  line-height: inherit;
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
-
      .interests-grid {
   gap: 6px;
 }
