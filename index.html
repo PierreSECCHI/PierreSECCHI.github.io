@@ -197,30 +197,33 @@
       flex-shrink: 0;
     }
 
-   /* Timeline */
+  
+/* Timeline */
 .entry {
   position: relative;
 }
 
-.entry::before {
+/* Trait net entre les deux premiers points */
+.main > .section:nth-of-type(3) > .entry:first-of-type::before {
   content: "";
   position: absolute;
   left: 4.5px;
-  top: 10px;
-  bottom: -18px;
+  top: 11px;
+  bottom: -22px;
   width: 1px;
   background: var(--gold);
   z-index: 0;
   pointer-events: none;
 }
 
-.entry::after {
+/* Dégradé après le deuxième point */
+.main > .section:nth-of-type(3) > .entry:last-of-type::after {
   content: "";
   position: absolute;
   left: 4.5px;
-  top: calc(100% + 1px);
+  top: 18px;
   width: 1px;
-  height: 12px;
+  height: 14px;
   background: linear-gradient(
     to bottom,
     var(--gold),
@@ -235,10 +238,6 @@
   z-index: 1;
 }
 
-.section > .entry:last-child::before,
-.section > .entry:last-child::after {
-  display: none;
-}
     .entry-content h3 {
       font-size: 0.95rem;
       font-weight: 500;
