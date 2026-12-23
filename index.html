@@ -335,9 +335,6 @@
  .skill-card:last-child {
   grid-column: 1 / -1;
   width: 100%;
-}
-
-.skill-card:last-child {
   min-height: 0;
   align-items: center;
   padding: 10px 12px;
@@ -441,6 +438,7 @@
 
     
 .download-cv {
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -866,7 +864,7 @@
           <p class="meta">2026–2027 · Lycée Gustave Eiffel, Armentières</p>
           <ul>
             <li>Spécialités : Mathématiques · Physique-Chimie · Sciences de l’ingénieur</li>
-            <li>Parcours scolaire : une année d’avance.</li>
+            <li>Scolarité suivie avec une année d’avance.</li>
           </ul>
         </div>
       </div>
@@ -900,7 +898,7 @@
   <div class="skill-card">
     <span class="skill-number">03</span>
     <div class="skill-content">
-      <strong>Analyse et résolution de problèmes techniques</strong>
+      <strong>Raisonnement scientifique et analyse</strong>
     </div>
   </div>
 </div>
@@ -926,7 +924,7 @@
       <div class="interests-grid">
         <div class="interest-card"><strong>Basket-ball</strong>Membre du BCB : pratique régulière en club, participation aux championnats et tournois.</div>
         <div class="interest-card"><strong>Électronique & robotique</strong>Réalisation de montages avec un kit Arduino et manipulation de composants électroniques.</div>
-        <div class="interest-card"><strong>Judo</strong>Pratique du judo en club avec plusieurs saisons de compétition.</div>
+        <div class="interest-card"><strong>Judo</strong>Pratique du judo en club pendant 4 ans, avec plusieurs saisons de compétition.</div>
         <div class="interest-card"><strong>Musique</strong>Pratique de la trompette et du saxophone alto ; membre de l’harmonie municipale de Bailleul.</div>
         <div class="interest-card"><strong>Lecture</strong>Mangas, romans et ouvrages de vulgarisation scientifique.</div>
         <div class="interest-card"><strong>Aéronautique & espace</strong>Intérêt pour l’aviation et l’exploration spatiale.</div>
@@ -935,11 +933,12 @@
   </main>
 </div>
 
-  <script>
-const button = document.querySelector('.download-cv');
-const label = button.querySelector('.download-cv-label');
+  <script>const button = document.querySelector('.download-cv');
+const label = button?.querySelector('.download-cv-label');
 
 if (
+  button &&
+  label &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 ) {
@@ -965,21 +964,15 @@ if (
 
     button.style.setProperty('--light-x', `${lightX}%`);
     button.style.setProperty('--light-y', `${lightY}%`);
+
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
     const dx = event.clientX - centerX;
     const dy = event.clientY - centerY;
 
-    const distanceX = Math.max(
-      0,
-      Math.abs(dx) - rect.width / 2
-    );
-
-    const distanceY = Math.max(
-      0,
-      Math.abs(dy) - rect.height / 2
-    );
+    const distanceX = Math.max(0, Math.abs(dx) - rect.width / 2);
+    const distanceY = Math.max(0, Math.abs(dy) - rect.height / 2);
 
     const distance = Math.hypot(distanceX, distanceY);
     const radius = 180;
@@ -1001,7 +994,6 @@ if (
 
       targetRotateY = x * 5;
       targetRotateX = -y * 5;
-
       targetTextX = x * 3;
       targetTextY = y * 2;
     } else {
