@@ -197,6 +197,36 @@
       flex-shrink: 0;
     }
 
+    /* Timeline */
+.entry {
+  position: relative;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  bottom: -18px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--gold),
+    rgba(201,168,76,0.18)
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.entry-dot {
+  position: relative;
+  z-index: 1;
+}
+
+.section > .entry:last-child::before {
+  display: none;
+}
+
     .entry-content h3 {
       font-size: 0.95rem;
       font-weight: 500;
@@ -252,6 +282,24 @@
   letter-spacing: 0.07em;
   color: var(--navy);
   margin-bottom: 3px;
+}
+
+    /* Interactions des cartes */
+.skill-card,
+.interest-card {
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-card:hover,
+  .interest-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 5px 14px rgba(48,28,71,0.09);
+  }
 }
     .skills-grid {
   display: grid;
