@@ -205,14 +205,26 @@
 .entry::before {
   content: "";
   position: absolute;
-  left: 4px;
-  top: 11px;
+  left: 4.5px;
+  top: 10px;
   bottom: -18px;
   width: 1px;
+  background: var(--gold);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.entry::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  bottom: -30px;
+  width: 1px;
+  height: 12px;
   background: linear-gradient(
     to bottom,
     var(--gold),
-    rgba(201,168,76,0.18)
+    rgba(201,168,76,0)
   );
   z-index: 0;
   pointer-events: none;
@@ -223,10 +235,10 @@
   z-index: 1;
 }
 
-.section > .entry:last-child::before {
+.section > .entry:last-child::before,
+.section > .entry:last-child::after {
   display: none;
 }
-
     .entry-content h3 {
       font-size: 0.95rem;
       font-weight: 500;
