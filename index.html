@@ -332,6 +332,12 @@
   min-height: 76px;
 }
 
+ .skill-card:last-child {
+  grid-column: 1 / -1;
+  width: calc(50% - 4.5px);
+  justify-self: center;
+}
+
 .skill-number {
   color: var(--gold);
   font-family: 'Playfair Display', serif;
@@ -658,6 +664,11 @@
         padding: 1px 0 1px 11px;
       }
 
+      .entry-content ul li::before {
+  top: 0;
+  line-height: 1.28;
+}
+
      .interests-grid {
   gap: 6px;
 }
@@ -882,7 +893,7 @@
   <div class="skill-card">
     <span class="skill-number">03</span>
     <div class="skill-content">
-      <strong>Raisonnement scientifique et résolution de problèmes</strong>
+      <strong>Analyse et résolution de problèmes techniques</strong>
     </div>
   </div>
 </div>
