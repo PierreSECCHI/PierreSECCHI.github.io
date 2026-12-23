@@ -228,29 +228,31 @@
     }
 
     .interests-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
 
-    .interest-card {
-      background: var(--cream);
-      border-left: 3px solid var(--gold);
-      padding: 12px 14px;
-      font-size: 0.83rem;
-      color: #4a5470;
-      line-height: 1.5;
-    }
+.interest-card {
+  position: relative;
+  background: linear-gradient(135deg, #faf7f2, #ffffff);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  border-radius: 3px;
+  padding: 9px 11px;
+  font-size: 0.69rem;
+  color: #4a5470;
+  line-height: 1.38;
+}
 
-    .interest-card strong {
-      display: block;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
+.interest-card strong {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
     .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -458,6 +460,7 @@
       .header-top { flex-direction: column; }
       .header-block h1 { font-size: 2.2rem; }
       .interests-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -567,20 +570,20 @@
         padding: 1px 0 1px 11px;
       }
 
-      .interests-grid {
-        gap: 6px;
-      }
+     .interests-grid {
+  gap: 6px;
+}
 
-      .interest-card {
-        padding: 7px 9px;
-        font-size: 0.65rem;
-        line-height: 1.28;
-      }
+.interest-card {
+  padding: 7px 9px;
+  font-size: 0.65rem;
+  line-height: 1.28;
+}
 
-      .interest-card strong {
-        font-size: 0.64rem;
-        margin-bottom: 2px;
-      }
+.interest-card strong {
+  font-size: 0.64rem;
+  margin-bottom: 2px;
+}
 
       .skills-grid {
   gap: 5px;
