@@ -157,7 +157,7 @@
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
-      color: rgba(201,168,76,0.7);
+      color: var(--gold);
       margin-bottom: 6px;
       font-weight: 700;
     }
@@ -297,7 +297,6 @@
   margin-bottom: 3px;
 }
 
-    /* Interactions des cartes */
 .skill-card,
 .interest-card {
   transition:
@@ -355,7 +354,7 @@
 
 .skill-content span {
   color: var(--muted);
-  font-size: 0.61rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -430,23 +429,23 @@
 }
 
 .distinction-card-secondary .distinction-category {
-  font-size: 0.42rem;
+  font-size: 0.52rem;
   opacity: 0.75;
 }
 
 .distinction-card-secondary h4 {
-  font-size: 0.58rem;
+  font-size: 0.64rem;
   color: rgba(255,255,255,0.72);
 }
 
 .distinction-card-secondary .distinction-highlight {
   font-family: inherit;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 600;
 }
 
 .distinction-card-secondary .distinction-detail {
-  font-size: 0.49rem;
+  font-size: 0.56rem;
 }
     
     .header-top {
@@ -573,6 +572,11 @@
       .header-block h1 { font-size: 2.2rem; }
       .interests-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: 1fr; }
+      .interest-card:last-child {
+  grid-column: auto;
+  justify-self: stretch;
+  width: auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -704,6 +708,12 @@
   line-height: 1.28;
 }
 
+      .interest-card:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 3px);
+}
+
 .interest-card strong {
   font-size: 0.64rem;
   margin-bottom: 2px;
@@ -811,6 +821,11 @@
   font-size: 0.70rem;
   font-weight: 500;
   line-height: 1.35;
+}
+
+      .distinction-card-secondary h4 {
+  font-size: 0.58rem;
+  color: rgba(255,255,255,0.72);
 }
 
 .distinction-highlight {
@@ -967,7 +982,6 @@
         <div class="interest-card"><strong>Judo</strong>Pratique du judo en club pendant 4 ans, avec plusieurs saisons de compétition.</div>
         <div class="interest-card"><strong>Musique</strong>Pratique de la trompette et du saxophone alto ; membre de l’harmonie municipale de Bailleul.</div>
         <div class="interest-card"><strong>Lecture</strong>Mangas, romans et ouvrages de vulgarisation scientifique.</div>
-        <div class="interest-card"><strong>Aéronautique & espace</strong>Intérêt pour l’aviation et l’exploration spatiale.</div>
       </div>
     </div>
   </main>
